@@ -56,3 +56,10 @@ frames is the easiest way to get a plausible but wrong answer.
 
 `UNTIL` is treated as inclusive, matching RFC 5545.  A recurrence whose
 `DTSTART` falls after `UNTIL` produces no transitions rather than an error.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
